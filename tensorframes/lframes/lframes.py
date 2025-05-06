@@ -129,6 +129,19 @@ class LFrames:
                 self.wigner_cache[l] = wigner
             return wigner
 
+    def add_identity(self, n: int):
+        """Add an identity matrix for a virtual node."""
+
+        identity = torch.eye(self.spatial_dim, device=self.matrices.device)
+        identities = identity.unsqueeze(0).expand(n, self.spatial_dim, self.spatial_dim)
+        self.matrices = torch.cat([self.matrices, identities], dim = 0)
+
+        # TODO: Think about, if we truly want to reset caches in case of virtual nodes
+        self._det = None
+        self._inv = None
+        self._angles = None
+        self.wigner_cache = {}
+
 
 class InvLFrames(LFrames):
     """Represents the inverse of a collection of o3 matrices."""
