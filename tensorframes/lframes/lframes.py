@@ -130,7 +130,7 @@ class LFrames:
             return wigner
 
     def add_identity(self, n: int):
-        """Add an identity matrix for a virtual node."""
+        """Add n identity matrices for n virtual nodes."""
 
         identity = torch.eye(self.spatial_dim, device=self.matrices.device)
         identities = identity.unsqueeze(0).expand(n, self.spatial_dim, self.spatial_dim)
